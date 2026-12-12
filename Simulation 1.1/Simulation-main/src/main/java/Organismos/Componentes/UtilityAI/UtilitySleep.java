@@ -1,0 +1,18 @@
+package Organismos.Componentes.UtilityAI;
+
+import Organismos.Animal;
+
+public class UtilitySleep implements UtilityAI {
+    @Override
+    public Stimulus getStimulus() {
+        return Stimulus.SLEEPINESS;
+    }
+
+    @Override
+    public int getWeight(Animal animal, StimulusContext context) {
+        if (animal == null) return -1;
+        double awake = Math.clamp(animal.getAwakeTimeProp(), 0.0, 1.0);
+        return Stimulus.clamp((int) Math.round(1000.0 * Math.pow(awake, 3)));
+    }
+}
+
